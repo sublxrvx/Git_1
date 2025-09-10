@@ -37,10 +37,29 @@ namespace Git_1
             switch (type)
             {
                 case 0:
-                    Console.WriteLine("Выход из программы");
+                    Console.WriteLine("Выход из программы.");
                     break;
                 case 1:
-                    Console.WriteLine("Вычисление факториала...");
+                    Console.Write("Введите число для вычисления факториала: ");
+                    int number = int.Parse(Console.ReadLine());
+
+                    try
+                    {
+                        long result = Fact(number);
+                        Console.WriteLine($"Факториал числа {number} = {result}");
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine($"Ошибка: {ex.Message}");
+                    }
+                    catch (StackOverflowException)
+                    {
+                        Console.WriteLine("Ошибка: Слишком глубокая рекурсия");
+                    }
+                    catch (OverflowException)
+                    {
+                        Console.WriteLine("Ошибка: Результат слишком большой для типа long");
+                    }
                     break;
                 case 2:
                     Console.WriteLine("Расчет функции...");
@@ -54,5 +73,18 @@ namespace Git_1
             }
         }
 
+        public static long Fact(int n)
+        {
+            if (n < 0)
+                throw new ArgumentException("Факториал определен только для неотрицательных чисел");
+
+            if (n == 0 || n == 1)
+                return 1;
+
+            checked
+            {
+                return n * Fact(n - 1);
+            }
+        }
     }
 }
