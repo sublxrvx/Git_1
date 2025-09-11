@@ -67,7 +67,26 @@ namespace Git_1
                         }
                         break;
                     case 2:
-                        Console.WriteLine("Расчет функции...");
+                        try
+                        {
+                            Console.Write("Введите значение x для вычисления функции: ");
+                            double x = Convert.ToDouble(Console.ReadLine());
+
+                            double result = Func(x);
+                            Console.WriteLine($"Результат вычисления функции: {result:F6}");
+                        }
+                        catch (FormatException)
+                        {
+                            Console.WriteLine("Ошибка: введите корректное числовое значение");
+                        }
+                        catch (ArgumentException ex)
+                        {
+                            Console.WriteLine($"Ошибка: {ex.Message}");
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Произошла ошибка: {ex.Message}");
+                        }
                         break;
                     case 3:
                         int n;
@@ -118,5 +137,25 @@ namespace Git_1
             }
         }
 
+        public static double Func(double x)
+        {
+            // Проверка допустимых значений x
+            if (x <= 54)
+                throw new ArgumentException("x должен быть больше 54 для вычисления квадратного корня");
+
+            if (x <= 0)
+                throw new ArgumentException("x должен быть положительным для вычисления логарифма");
+
+            if (Math.Sin(x * x) == 0)
+                throw new ArgumentException("sin(x²) не может быть равен нулю (деление на ноль)");
+
+            // Вычисление компонентов функции
+            double sqrtPart = Math.Sqrt(x - 54);
+            double cosSinPart = Math.Cos(x / 2) / Math.Sin(x * x);
+            double lnPart = Math.Log(x); // натуральный логарифм
+
+            // Итоговый результат
+            return sqrtPart + cosSinPart - lnPart;
+        }
     }
 }
