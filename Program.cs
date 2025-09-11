@@ -70,7 +70,29 @@ namespace Git_1
                         Console.WriteLine("Расчет функции...");
                         break;
                     case 3:
-                        Console.WriteLine("Последовательность Фибоначчи...");
+                        int n;
+
+                        while (true)
+                        {
+                            Console.Write("Введите максимальное значение числа: ");
+                            if (int.TryParse(Console.ReadLine(), out n) && n >= 0)
+                                break;
+
+                            Console.WriteLine("Ошибка: введите неотрицательное целое число!");
+                        }
+
+                        Console.Write($"Числа Фибоначчи от 0 до {n}: ");
+
+                        int a = 0, b = 1;
+                        Console.Write(a);
+
+                        while (b <= n)
+                        {
+                            Console.Write($", {b}");
+                            int next = a + b;
+                            a = b;
+                            b = next;
+                        }
                         break;
                     case 4:
                         Console.WriteLine("Ряд Тейлора...");
