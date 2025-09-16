@@ -18,6 +18,7 @@ namespace Git_1
 
                 while (true)
                 {
+                    Console.WriteLine();
                     Console.WriteLine("Задания:");
                     Console.WriteLine("1. Посчитать факториал числа n.");
                     Console.WriteLine("2. Расчет функции.");
@@ -112,9 +113,39 @@ namespace Git_1
                             a = b;
                             b = next;
                         }
+                        Console.WriteLine();
                         break;
                     case 4:
-                        Console.WriteLine("Ряд Тейлора...");
+                        try
+                        {
+                            // Ввод данных
+                            Console.Write("Введите значение x: ");
+                            double x = double.Parse(Console.ReadLine());
+
+                            Console.Write("Введите количество знаков после запятой: ");
+                            int decimalPlaces = int.Parse(Console.ReadLine())+1;
+
+                            if (decimalPlaces < 0)
+                            {
+                                Console.WriteLine("Количество знаков после запятой не может быть отрицательным!");
+                                return;
+                            }
+
+                            // Вычисление с заданной точностью
+                            double result = Exp(x, decimalPlaces);
+                            double actualExp = Math.Exp(x);
+
+                            // Вывод результата
+                            Console.WriteLine($"Результат: {result}");
+                        }
+                        catch (FormatException)
+                        {
+                            Console.WriteLine("Ошибка: введите корректное число!");
+                        }
+                        catch (OverflowException)
+                        {
+                            Console.WriteLine("Ошибка: введено слишком большое число!");
+                        }
                         break;
                 }
             }
@@ -156,6 +187,37 @@ namespace Git_1
 
             // Итоговый результат
             return sqrtPart + cosSinPart - lnPart;
+        }
+
+        static double Exp(double x, int decimalPlaces)
+        {
+            // Точность вычислений (10^-n)
+            double epsilon = Math.Pow(10, -decimalPlaces);
+
+            double result = 0.0;
+            double term = 1.0; // Первый член ряда (n=0)
+            int n = 0;
+
+            while (Math.Abs(term) >= epsilon)
+            {
+                result += term;
+
+                // Вывод информации о текущей итерации
+                Console.WriteLine($"{result}");
+
+                // Вычисление следующего члена ряда
+                n++;
+                term = term * x / n;
+
+                // Защита от бесконечного цикла
+                if (n > 1000)
+                {
+                    Console.WriteLine("Предупреждение: достигнуто максимальное количество итераций!");
+                    break;
+                }
+            }
+
+            return result;
         }
     }
 }
